@@ -1,26 +1,30 @@
 object Solution {
   def maxProfit(prices: Array[Int]): Int = {
-    val (x, _) = prices.foldLeft((Int.MaxValue, Int.MinValue))(
+    val (_, maxProfit) = prices.foldLeft((Int.MaxValue, 0))(
       { (acc, todaysPrice) =>
-
         val (minPrice, maxProfit) = acc
         val todaysProfit          = todaysPrice - minPrice
         () match {
-          case _ if todaysPrice < minPrice => (todaysPrice, todaysProfit)
-          case _                           => (minPrice, maxProfit)
+          case _ if todaysPrice < minPrice   => (todaysPrice, maxProfit)
+          case _ if todaysProfit > maxProfit => (minPrice, todaysProfit)
+          case _                             => (minPrice, maxProfit)
         }
       }
     )
-    x
-
+    // this tripped me up a little
+    maxProfit
   }
 }
 
-val prices = Array(1, 2, 3, 4, 5)
+val case1   = Array(7, 1, 5, 3, 6, 4)
+val solved1 = Solution.maxProfit(case1)
 
-val solved = Solution.maxProfit(prices)
+assert(solved1 == 5)
 
-println(solved)
+val case2   = Array(7, 6, 4, 3, 1)
+val solved2 = Solution.maxProfit(case2)
+
+assert(solved2 == 0)
 
 // revisit this.
 
