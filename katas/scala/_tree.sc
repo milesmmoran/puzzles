@@ -5,6 +5,42 @@ class TreeNode(_x: Int = 0, _left: TreeNode = null, _right: TreeNode = null) {
 }
 
 object Tree {
+
+  /** Create a tree from level-order data with nulls for missing nodes. Example: create(List[Integer](1, null, 2, 3)) => 1 \ 2 / 3
+    */
+  def create(values: List[Integer]): TreeNode = {
+    import scala.collection.mutable
+    if (values.isEmpty || values.head == null) return null
+
+    val root = new TreeNode(values.head)
+    val q    = mutable.Queue[TreeNode](root)
+    var i    = 1
+
+    while (i < values.length && q.nonEmpty) {
+      val n = q.dequeue()
+
+      if (i < values.length) {
+        val lv = values(i)
+        if (lv != null) {
+          val l = new TreeNode(lv); n.left = l; q.enqueue(l)
+        }
+        i += 1
+      }
+      if (i < values.length) {
+        val rv = values(i)
+        if (rv != null) {
+          val r = new TreeNode(rv); n.right = r; q.enqueue(r)
+        }
+        i += 1
+      }
+    }
+    root
+  }
+
+  // Optional convenience when you know it's a dense, complete level-order list (no nulls).
+  def createDense(values: List[Int]): TreeNode =
+    create(values.map(int => int.asInstanceOf[Integer]))
+
   def log(root: TreeNode): Unit = {
     if (root == null) { println("(empty)"); return }
 
