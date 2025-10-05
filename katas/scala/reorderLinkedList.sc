@@ -1,5 +1,6 @@
 // https://neetcode.io/problems/reorder-linked-list?list=blind75
 // You should aim for a solution with O(n) time and O(1) space, where n is the length of the given list.
+//> using file ./TOOLBELT_TREE.sc
 import scala.annotation.tailrec
 
 // The solution that comes to mind for me is going to be O(n) for both. One run to get references to all nodes. One run to to rearrange.
@@ -9,11 +10,6 @@ import scala.annotation.tailrec
 // Reverse the second part of the array, and then merge the lists.
 // Sub problem is: How to get middle of list (optimal is fast pointer, slow pointer)
 //
-
-class ListNode(_x: Int = 0, _next: ListNode = null) {
-  var next: ListNode = _next
-  var x: Int         = _x
-}
 
 def splitAt(head: ListNode, index: Int): (ListNode, ListNode) = {
   def go(hd: ListNode, i: Int): (ListNode, ListNode) = {

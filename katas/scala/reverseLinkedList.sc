@@ -1,24 +1,7 @@
+//> using file _linkedList.sc
+import _linkedList._
+
 import scala.annotation.tailrec
-class ListNode(_x: Int = 0, _next: ListNode = null) {
-  var next: ListNode = _next
-  var x: Int         = _x
-}
-// object Solution {
-//   def reverseList(head: ListNode): ListNode = {
-//     rev(head, null)
-//   }
-// }
-//
-// @tailrec
-// def rev(head: ListNode, prev: ListNode = null): ListNode = {
-//   if (head != null) {
-//     val next = head.next;
-//     head.next = prev;
-//     rev(next, head)
-//   } else {
-//     prev;
-//   }
-// }
 
 def reverseList(head: ListNode) = {
   @tailrec
