@@ -14,6 +14,6 @@ def invertTree(head: TreeNode): TreeNode = {
   }
 }
 
-val t = Tree.create(List(1, 2, 3, null, 1, null, 1, 1))
+val t = Tree.create()
 
 Tree.log(t)
