@@ -1,31 +1,32 @@
 //> using file _linkedList.sc
+import scala.annotation.tailrec
 import _linkedList._
 
 object Solution {
   def deleteDuplicates(head: ListNode): ListNode = {
-    val dummy                                                        = ListNode()
+    val dummy = ListNode()
+    @tailrec
     def go(hd: ListNode, prev: ListNode, deletee: Option[Int]): Unit = {
       (hd, deletee) match {
-        case (null, _)                   => ()
-        case (_, Some(v)) if (hd.x == v) => {
+        case (null, _)                 => ()
+        case (_, Some(d)) if hd.x == d => {
           go(hd.next, prev, deletee)
         }
-        case (_, _) if hd.next == null && prev != null => {
-          prev.next = hd
-        }
-        case (_, _) if hd.x == hd.next.x => {
+        // initial finding
+        case (_, _) if hd.next != null && hd.x == hd.next.x => {
           if (prev != null) {
             prev.next = null
           }
-          go(hd.next.next, prev, Some(hd.x))
+          go(hd.next, prev, Some(hd.x))
         }
         case (_, _) => {
           if (dummy.next == null) {
-            dummy.next = hd
+            dummy.next = hd;
           }
           if (prev != null) {
             prev.next = hd
           }
+
           go(hd.next, hd, None)
         }
       }
@@ -36,11 +37,19 @@ object Solution {
   }
 }
 
-// val l = LinkedList.create(List(1, 1, 1, 2, 3))
+val p1 = LinkedList.create(List(1, 1, 1, 2, 3))
+val s1 = Solution.deleteDuplicates(p1)
 
-val l = LinkedList.create(List(1))
+LinkedList.log(p1)
+LinkedList.log(s1)
 
-val d = Solution.deleteDuplicates(l)
+val p2 = LinkedList.create(List(1))
+val s2 = Solution.deleteDuplicates(p2)
 
-LinkedList.log(l)
-LinkedList.log(d)
+LinkedList.log(p2)
+LinkedList.log(s2)
+
+val p3 = LinkedList.create(List(1, 2, 3, 3, 4, 4, 5))
+LinkedList.log(p3)
+val s3 = Solution.deleteDuplicates(p3)
+LinkedList.log(s3)

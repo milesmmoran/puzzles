@@ -19,6 +19,14 @@ object LinkedList {
   }
 
   def create(vals: List[Int]): ListNode = {
+    _create(vals.toList)
+  }
+
+  def create(vals: Int*): ListNode = {
+    _create(vals.toList)
+  }
+
+  def _create(vals: List[Int]): ListNode = {
     val dummy                                    = ListNode(0)
     def go(head: ListNode, arr: List[Int]): Unit = {
       arr match {
