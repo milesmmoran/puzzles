@@ -16,15 +16,8 @@ def reverseList(head: ListNode) = {
   go(head, null)
 }
 
-val five  = ListNode(5, null)
-val four  = ListNode(4, five)
-val three = ListNode(3, four)
-val two   = ListNode(2, three)
-val one   = ListNode(1, two)
+val p1 = LinkedList.create(1, 2, 3, 4, 5)
 
-val reversed = reverseList(one)
-println(reversed.x)
-println(reversed.next.x)
-println(reversed.next.next.x)
-println(reversed.next.next.next.x)
-println(reversed.next.next.next.next.x)
+val s1 = reverseList(p1)
+
+LinkedList.log(s1)
