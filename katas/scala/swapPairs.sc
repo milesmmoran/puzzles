@@ -42,9 +42,3 @@ val l2 = LinkedList.create(1)
 val s2 = Solution.swapPairs(l2)
 
 LinkedList.log(s2)
-
-val l3 = LinkedList.create(1, 2, 3)
-
-val s3 = Solution.swapPairs(l3)
-
-LinkedList.log(s3)
