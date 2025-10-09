@@ -1,8 +1,5 @@
-class TreeNode(_x: Int = 0, _left: TreeNode = null, _right: TreeNode = null) {
-  var left: TreeNode  = _left
-  var right: TreeNode = _right
-  var x: Int          = _x
-}
+//> using file _tree.sc
+import _tree._
 
 object Solution {
   def maxDepth(root: TreeNode): Int = {
@@ -15,5 +12,12 @@ object Solution {
 
     go(root, 0)
   }
-
 }
+
+val p1 = Tree.create(1, 2, 3, 4, 5)
+
+Tree.log(p1)
+
+val s1 = Solution.maxDepth(p1)
+
+println()

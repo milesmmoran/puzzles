@@ -1,4 +1,5 @@
 //> using file _tree.sc
+import scala.annotation.tailrec
 import _tree._
 
 def invertTree(head: TreeNode): TreeNode = {
@@ -14,6 +15,10 @@ def invertTree(head: TreeNode): TreeNode = {
   }
 }
 
-val t = Tree.create()
+val p1 = Tree.create(1, 2, 3)
 
-Tree.log(t)
+Tree.log(p1)
+
+val s1 = invertTree(p1)
+
+Tree.log(p1)

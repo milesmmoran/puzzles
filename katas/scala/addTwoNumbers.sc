@@ -27,5 +27,3 @@ val l2       = LinkedList.create(List(5, 5, 5, 5))
 val solution = Solution.addTwoNumbers(l1, l2)
 
 println(solution)
-
-// Let's get back to this.
