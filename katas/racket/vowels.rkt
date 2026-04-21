@@ -11,4 +11,4 @@
            0
            chars)))
 
-(count-vowels "MIles")
+(count-vowels "Miles")
