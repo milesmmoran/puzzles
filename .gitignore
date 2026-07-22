@@ -94,6 +94,10 @@ coverage/
 *.prof
 *.out
 
+# --- C ---
+katas/c/*
+!katas/c/*.c
+
 # --- Misc ---
 *.bak
 *.orig
